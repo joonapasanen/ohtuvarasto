@@ -69,3 +69,15 @@ def test_taking_items_never_drops_balance_below_zero(client):
     response = client.get("/")
 
     assert b"Balance: 0.0" in response.data
+
+
+def test_removing_warehouse_removes_only_the_selected_warehouse(client):
+    client.post("/warehouses", data={"name": "Apples", "capacity": "5"})
+    client.post("/warehouses", data={"name": "Oranges", "capacity": "8"})
+
+    response = client.post("/warehouses/0/delete")
+
+    assert response.status_code == 302
+    page = client.get("/")
+    assert b"Apples" not in page.data
+    assert b"Oranges" in page.data

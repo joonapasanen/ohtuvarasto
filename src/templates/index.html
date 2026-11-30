@@ -32,6 +32,9 @@
             <button type="submit" name="action" value="add">Add</button>
             <button type="submit" name="action" value="take">Take</button>
           </form>
+          <form action="{{ url_for('delete_warehouse', warehouse_id=loop.index0) }}" method="post">
+            <button type="submit">Remove</button>
+          </form>
         </section>
       {% endfor %}
     {% else %}

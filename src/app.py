@@ -72,5 +72,14 @@ def update_warehouse(warehouse_id):
     return redirect(url_for("index"))
 
 
+@app.post("/warehouses/<int:warehouse_id>/delete")
+def delete_warehouse(warehouse_id):
+    warehouses = app.config["WAREHOUSES"]
+    if warehouse_id >= len(warehouses):
+        abort(404)
+    warehouses.pop(warehouse_id)
+    return redirect(url_for("index"))
+
+
 if __name__ == "__main__":
     app.run()
