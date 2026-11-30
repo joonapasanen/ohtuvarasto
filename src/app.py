@@ -70,3 +70,7 @@ def update_warehouse(warehouse_id):
 
     apply_operation(warehouse, action, amount)
     return redirect(url_for("index"))
+
+
+if __name__ == "__main__":
+    app.run()
